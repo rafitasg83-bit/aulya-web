@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aulya · Ecosistema de Aplicaciones para Centros Educativos</title>
+  <meta name="description" content="Ecosistema Aulya: tres aplicaciones diseñadas para centros educativos de Andalucía. Aulya Gestión (en desarrollo), Séneca Clic (buscador de rutas de Séneca) y Aulya Pass (control de entradas y salidas)." />
+  <meta name="author" content="Rafael Sánchez Guzmán" />
+  <meta name="copyright" content="© 2026 Rafael Sánchez Guzmán. Todos los derechos reservados." />
+  <link rel="canonical" href="https://aulya.es/" />
+  <meta property="og:title" content="Aulya · Ecosistema de Aplicaciones Escolares" />
+  <meta property="og:description" content="Aulya Gestión (próximamente), Séneca Clic y Aulya Pass: herramientas ágiles para equipos directivos, secretaría y profesorado." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aulya.es/" />
+  <meta property="og:image" content="https://aulya.es/og-aulya.png?v=7" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://aulya.es/og-aulya.png?v=7" />
+  <meta name="theme-color" content="#062147" />
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48.png?v=7" />
+  <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96.png?v=7" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=7" />
+  <link rel="shortcut icon" href="./favicon.ico?v=7" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-aulya.png?v=7" />
+  <link rel="manifest" href="./site.webmanifest?v=7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css?v=1" />
+</head>
+<body>
+  <!-- Sticky Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-link" aria-label="Inicio Ecosistema Aulya">
+        <img src="./assets/aulya-logo.png" alt="" width="30" height="30" />
+        <span class="brand-text">Aulya</span>
+        <span class="brand-sub">Ecosistema</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#ecosistema">Las 3 apps</a>
+        <a href="#aulya-gestion">Aulya Gestión</a>
+        <a href="#seneca-clic">Séneca Clic</a>
+        <a href="#aulya-pass">Aulya Pass</a>
+        <a href="#precios">Precios</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contacto" class="btn btn-primary btn-sm">Solicitar licencia</a>
+        <button id="mobMenuBtn" type="button" class="mob-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobMenuDrawer" class="mob-drawer hidden">
+      <a href="#ecosistema">Las 3 aplicaciones</a>
+      <a href="#aulya-gestion">Aulya Gestión (En desarrollo)</a>
+      <a href="#seneca-clic">Séneca Clic</a>
+      <a href="#aulya-pass">Aulya Pass</a>
+      <a href="#precios">Precios de lanzamiento</a>
+      <a href="#contacto" class="mob-drawer-cta">Solicitar licencia o lista de espera</a>
+    </div>
+  </header>
+
+  <!-- Hero Section: Unified 3-App Ecosystem -->
+  <section id="inicio" class="hero">
+    <svg class="hero-art" viewBox="0 0 1440 760" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <radialGradient id="hOrb1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1150 120) rotate(130) scale(560 440)">
+          <stop stop-color="#00E5B4" stop-opacity="0.28"/>
+          <stop offset="1" stop-color="#00E5B4" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="hWave" x1="180" y1="760" x2="1440" y2="90" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#00B894" stop-opacity="0.04"/>
+          <stop offset="0.55" stop-color="#00DFB0" stop-opacity="0.18"/>
+          <stop offset="1" stop-color="#38BDF8" stop-opacity="0.3"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="760" fill="url(#hOrb1)"/>
+      <path d="M-40 690 C280 540 560 610 880 410 C1140 250 1300 190 1480 120 L1480 350 C1240 390 1030 480 760 615 C510 740 240 755 -40 760 Z" fill="url(#hWave)"/>
+    </svg>
+
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-kicker">Ecosistema Aulya · Software educativo de Andalucía</span>
+        <h1>Tres aplicaciones para organizar todo tu <span>centro educativo</span></h1>
+        <p class="hero-lead">
+          Desde el buscador inteligente de rutas de Séneca y el control digital de entradas y salidas en recepción, hasta nuestra futura plataforma integral de gestión escolar. Todo bajo un mismo estándar visual y compatible con <strong>@g.educaand.es</strong>.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#ecosistema" class="btn btn-emerald">Explorar las 3 apps</a>
+          <a href="#precios" class="btn btn-outline-light">Ver precios de lanzamiento</a>
+        </div>
+
+        <div class="hero-trust">
+          <span>✓ Compatible con @g.educaand.es</span>
+          <span>✓ Móvil, tablet y PC</span>
+          <span>✓ Factura para centros</span>
+          <span>✓ RGPD europeo</span>
+        </div>
+      </div>
+
+      <!-- Interactive 3-App Preview Switcher -->
+      <div class="hero-stage">
+        <div class="stage-tabs" role="tablist" aria-label="Vista previa de aplicaciones Aulya">
+          <button type="button" class="stage-tab is-active" data-hero-app="gestion" role="tab" aria-selected="true">
+            <img src="./assets/suite-aulya.png" alt="" width="22" height="22" />
+            <span>Aulya Gestión</span>
+            <em class="dot-amber" title="En desarrollo"></em>
+          </button>
+          <button type="button" class="stage-tab" data-hero-app="seneca" role="tab" aria-selected="false">
+            <img src="./assets/suite-seneca.png" alt="" width="22" height="22" />
+            <span>Séneca Clic</span>
+            <em class="dot-green" title="Disponible"></em>
+          </button>
+          <button type="button" class="stage-tab" data-hero-app="pass" role="tab" aria-selected="false">
+            <img src="./assets/suite-pass.png" alt="" width="22" height="22" />
+            <span>Aulya Pass</span>
+            <em class="dot-sky" title="Disponible"></em>
+          </button>
+        </div>
+
+        <div class="stage-frame">
+          <img id="heroPreviewImg" src="./assets/screen-gestion-devices.jpg" alt="Vista previa de Aulya Gestión en ordenador y móvil" class="stage-img zoomable" />
+          <div class="stage-bar">
+            <div>
+              <strong id="heroPreviewTitle">Aulya Gestión · Suite integral de centro</strong>
+              <span id="heroPreviewSub">En desarrollo con centros piloto · Aún no disponible para compra</span>
+            </div>
+            <a id="heroPreviewLink" href="#aulya-gestion" class="stage-cta">Ver detalles →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-App Overview Strip -->
+  <section id="ecosistema" class="section section-light">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="sec-kicker">Un ecosistema unificado</span>
+        <h2>Elige solo lo que tu centro necesita hoy</h2>
+        <p>Cada aplicación funciona de forma independiente, comparte el mismo diseño intuitivo y se activa con un único sistema de licencias.</p>
+      </div>
+
+      <div class="suite-cards">
+        <!-- Card 1: Aulya Gestión -->
+        <article class="suite-card suite-gestion">
+          <div class="suite-card-head">
+            <img src="./assets/suite-aulya.png" alt="Icono Aulya Gestión" width="58" height="58" class="app-icon-lg" />
+            <span class="pill pill-amber">En desarrollo · Próximamente</span>
+          </div>
+          <h3>Aulya Gestión</h3>
+          <p>Nuestra plataforma más completa: horarios oficiales LOMLOE, radar de sustituciones, ausencias, cuadro de mando directivo, actas y organización del claustro.</p>
+          <div class="suite-meta">
+            <strong>Aún no a la venta</strong>
+            <span>Acceso solo centros piloto · Lista de espera abierta</span>
+          </div>
+          <div class="suite-actions">
+            <a href="#aulya-gestion" class="btn btn-navy btn-full">Descubrir Aulya Gestión</a>
+          </div>
+        </article>
+
+        <!-- Card 2: Séneca Clic -->
+        <article class="suite-card suite-seneca">
+          <div class="suite-card-head">
+            <img src="./assets/suite-seneca.png" alt="Icono Séneca Clic" width="58" height="58" class="app-icon-lg" />
+            <span class="pill pill-emerald">Disponible · 5 búsquedas gratis</span>
+          </div>
+          <h3>Séneca Clic</h3>
+          <p>Buscador inteligente en lenguaje natural con más de 250 rutas verificadas de Séneca e iSéneca. Encuentra cualquier trámite en segundos desde el móvil o el PC.</p>
+          <div class="suite-meta">
+            <strong>Desde 4,99 € / curso</strong>
+            <span>Docente 4,99 € · Centro completo 29 €/curso</span>
+          </div>
+          <div class="suite-actions">
+            <a href="https://seneca.aulya.es" target="_blank" rel="noopener" class="btn btn-emerald btn-full">Probar gratis →</a>
+            <a href="#seneca-clic" class="btn btn-ghost btn-full">Ver capturas e info</a>
+          </div>
+        </article>
+
+        <!-- Card 3: Aulya Pass -->
+        <article class="suite-card suite-pass">
+          <div class="suite-card-head">
+            <img src="./assets/suite-pass.png" alt="Icono Aulya Pass" width="58" height="58" class="app-icon-lg" />
+            <span class="pill pill-sky">Disponible · Modo demo</span>
+          </div>
+          <h3>Aulya Pass</h3>
+          <p>Control digital de entradas tardías y salidas anticipadas para recepción y secretaría: reloj automático, firma táctil, alertas de retrasos, Excel y Google Drive.</p>
+          <div class="suite-meta">
+            <strong>39 € / curso · Centro completo</strong>
+            <span>Pack con Séneca Clic por 59 €/curso</span>
+          </div>
+          <div class="suite-actions">
+            <a href="https://pass.aulya.es" target="_blank" rel="noopener" class="btn btn-sky btn-full">Ver demo en vivo →</a>
+            <a href="#aulya-pass" class="btn btn-ghost btn-full">Ver capturas e info</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEEP DIVE 1: AULYA GESTIÓN (Most Complete — Clearly Marked In Development) -->
+  <section id="aulya-gestion" class="section section-gestion">
+    <div class="container">
+      <div class="showcase-header">
+        <div class="showcase-id">
+          <img src="./assets/suite-aulya.png" alt="Aulya Gestión" width="66" height="66" class="app-icon-xl" />
+          <div>
+            <div class="badge-row">
+              <span class="pill pill-amber">En desarrollo · Aún no disponible para compra</span>
+              <span class="pill pill-indigo">Plataforma insignia del ecosistema</span>
+            </div>
+            <h2>Aulya Gestión</h2>
+            <p class="showcase-sub">La suite integral de organización escolar pensada desde la dirección de un colegio real.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Honest Development Status Callout -->
+      <div class="dev-banner">
+        <div class="dev-banner-text">
+          <strong>Estamos perfeccionando Aulya Gestión con centros piloto</strong>
+          <p>Es nuestro proyecto más ambicioso y queremos lanzarlo impecable. <strong>Todavía no está a la venta</strong>; el acceso actual está reservado a centros piloto autorizados. Puedes apuntar tu colegio gratis a la lista de espera para avisarte en primicia.</p>
+        </div>
+        <div class="dev-banner-actions">
+          <button type="button" class="btn btn-navy" data-select-plan="lista_espera_gestion">Apuntarme a la lista de espera</button>
+          <a href="https://app.aulya.es" target="_blank" rel="noopener" class="btn btn-ghost">Acceso centros piloto →</a>
+        </div>
+      </div>
+
+      <!-- 2-Screenshot Gallery -->
+      <div class="gestion-gallery">
+        <figure class="shot-card">
+          <img src="./assets/screen-gestion-devices.jpg" alt="Aulya Gestión en ordenador y móvil: pantalla de inicio, estado del centro y agenda" class="zoomable" loading="lazy" />
+          <figcaption>
+            <strong>Organización diaria en PC y móvil</strong>
+            <span>Vista del profesorado y dirección con accesos rápidos a horarios, sustituciones, plantilla, ausencias y agenda del centro.</span>
+          </figcaption>
+        </figure>
+        <figure class="shot-card">
+          <img src="./assets/screen-gestion-panel.jpg" alt="Aulya Gestión: Suite de Dirección, Cuadro de Mando, Horarios Oficiales y Radar de Sustituciones" class="zoomable" loading="lazy" />
+          <figcaption>
+            <strong>Suite de Dirección y Jefatura de Estudios</strong>
+            <span>Cuadro de mando estratégico con candado de seguridad, radar de guardias, actas de evaluación, permisos y convocatorias ETCP.</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 6 Comprehensive Modules Grid -->
+      <div class="modules-grid">
+        <div class="module-item">
+          <span class="mod-icon mod-teal">📅</span>
+          <h3>Horarios Oficiales LOMLOE</h3>
+          <p>Cuadrantes de grupos, maestros y aulas sin solapes, distribución horaria curricular y consulta inmediata desde cualquier dispositivo.</p>
+        </div>
+        <div class="module-item">
+          <span class="mod-icon mod-amber">⇄</span>
+          <h3>Sustituciones y Radar de Guardias</h3>
+          <p>Detecta profesorado disponible por tramo horario y asigna sustituciones en segundos manteniendo un reparto equitativo.</p>
+        </div>
+        <div class="module-item">
+          <span class="mod-icon mod-rose">🔔</span>
+          <h3>Ausencias, Permisos y Alarmas</h3>
+          <p>Control de bajas, días de asuntos propios y alertas de centro para que nunca falte nadie en un aula ni en un recreo.</p>
+        </div>
+        <div class="module-item">
+          <span class="mod-icon mod-sky">📊</span>
+          <h3>Cuadro de Mando Directivo</h3>
+          <p>Métricas y estado diario del centro en un vistazo: sustituciones activas, recreos organizados, eventos y Plan de Centro.</p>
+        </div>
+        <div class="module-item">
+          <span class="mod-icon mod-indigo">👥</span>
+          <h3>Plantilla, Unidades y Evaluación</h3>
+          <p>Gestión del claustro, reparto de tutorías, resumen global de sesiones de evaluación, actas y seguimiento de ETCP.</p>
+        </div>
+        <div class="module-item">
+          <span class="mod-icon mod-emerald">📄</span>
+          <h3>Documentos y Comunicados</h3>
+          <p>Repositorio interno de escritos, plantillas oficiales, actas y comunicados al claustro protegidos con acceso corporativo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEEP DIVE 2: SÉNECA CLIC (Available Now) -->
+  <section id="seneca-clic" class="section section-light">
+    <div class="container">
+      <div class="app-split">
+        <div class="app-info">
+          <div class="app-mini-head">
+            <img src="./assets/suite-seneca.png" alt="Séneca Clic" width="56" height="56" class="app-icon-lg" />
+            <div>
+              <span class="pill pill-emerald">Disponible ahora · 5 búsquedas gratis</span>
+              <h2>Séneca Clic</h2>
+            </div>
+          </div>
+
+          <p class="app-desc">
+            Encuentra cualquier ruta de <strong>Séneca e iSéneca</strong> sin perder tiempo navegando por menús interminables. Escribe lo que necesitas como hablas —por ejemplo <em>«quiero cambiar el tutor de un alumno»</em> o <em>«subir boletines»</em>— y obtén la ruta exacta paso a paso.
+          </p>
+
+          <ul class="check-list">
+            <li><strong>Buscador semántico inteligente:</strong> entiende sinónimos reales del día a día docente en Andalucía.</li>
+            <li><strong>Más de 250 rutas verificadas:</strong> organizadas en 9 áreas, con perfil necesario (docente, tutoría, orientación, dirección) y estado de comprobación.</li>
+            <li><strong>Favoritas, recientes y modo sin conexión:</strong> instalable como app en iPhone, Android, tablet y ordenador.</li>
+            <li><strong>Prueba inmediata con @g.educaand.es:</strong> 5 búsquedas gratuitas sin introducir tarjeta.</li>
+          </ul>
+
+          <div class="inline-price-bar">
+            <div>
+              <small>Oferta de lanzamiento</small>
+              <strong>4,99 € / curso</strong> <span>docente</span> · <strong>29 € / curso</strong> <span>centro completo</span>
+            </div>
+          </div>
+
+          <div class="app-cta-row">
+            <a href="https://seneca.aulya.es" target="_blank" rel="noopener" class="btn btn-emerald">Probar 5 búsquedas gratis →</a>
+            <button type="button" class="btn btn-navy" data-select-plan="individual_anual">Solicitar licencia</button>
+          </div>
+        </div>
+
+        <div class="app-visuals">
+          <div class="visual-switcher" data-gallery="seneca">
+            <div class="visual-main">
+              <img src="./assets/screen-seneca_home.jpg" alt="Séneca Clic: buscador principal y áreas en ordenador" class="zoomable active-shot" data-shot-target="seneca" />
+            </div>
+            <div class="visual-thumbs">
+              <button type="button" class="v-thumb is-active" data-src="./assets/screen-seneca_home.jpg" data-alt="Séneca Clic: buscador principal y exploración por áreas">
+                <img src="./assets/screen-seneca_home.jpg" alt="" />
+                <span>Buscador y áreas</span>
+              </button>
+              <button type="button" class="v-thumb" data-src="./assets/screen-seneca_detail.jpg" data-alt="Séneca Clic: resultado de búsqueda con ruta exacta paso a paso verificada">
+                <img src="./assets/screen-seneca_detail.jpg" alt="" />
+                <span>Paso a paso</span>
+              </button>
+              <button type="button" class="v-thumb" data-src="./assets/screen-seneca_mob.jpg" data-alt="Séneca Clic instalada en móvil con barra inferior y accesos rápidos">
+                <img src="./assets/screen-seneca_mob.jpg" alt="" />
+                <span>App móvil</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEEP DIVE 3: AULYA PASS (Available Now) -->
+  <section id="aulya-pass" class="section section-white">
+    <div class="container">
+      <div class="app-split is-reversed">
+        <div class="app-info">
+          <div class="app-mini-head">
+            <img src="./assets/suite-pass.png" alt="Aulya Pass" width="56" height="56" class="app-icon-lg" />
+            <div>
+              <span class="pill pill-sky">Disponible ahora · Modo demo incluido</span>
+              <h2>Aulya Pass</h2>
+            </div>
+          </div>
+
+          <p class="app-desc">
+            Digitaliza el registro de <strong>entradas tardías y salidas anticipadas</strong> del alumnado en conserjería y secretaría. Olvídate de los partes de papel: registra en segundos desde una tablet o PC con hora exacta y firma de la familia.
+          </p>
+
+          <ul class="check-list">
+            <li><strong>Registro en menos de 10 segundos:</strong> reloj automático, selector de curso/grupo, DNI de la persona autorizada y firma táctil en pantalla.</li>
+            <li><strong>Alertas automáticas de retrasos:</strong> avisa al instante cuando un alumno acumula llegadas tardías durante el mes.</li>
+            <li><strong>Historial filtrable, Excel y Google Drive:</strong> consulta por alumno, curso o fechas, exporta a CSV/Excel y sincroniza con el Drive del centro.</li>
+            <li><strong>Licencia para todo el centro:</strong> activa las tablets y ordenadores de recepción con un único código anual.</li>
+          </ul>
+
+          <div class="inline-price-bar is-sky">
+            <div>
+              <small>Oferta de lanzamiento</small>
+              <strong>39 € / curso</strong> <span>centro completo</span> · <strong>59 € / curso</strong> <span>Pack Pass + Séneca Clic</span>
+            </div>
+          </div>
+
+          <div class="app-cta-row">
+            <a href="https://pass.aulya.es" target="_blank" rel="noopener" class="btn btn-sky">Abrir demo en vivo →</a>
+            <button type="button" class="btn btn-navy" data-select-plan="pass_centro_anual">Solicitar para mi centro</button>
+          </div>
+        </div>
+
+        <div class="app-visuals">
+          <div class="visual-switcher" data-gallery="pass">
+            <div class="visual-main">
+              <img src="./assets/screen-pass_reg.jpg" alt="Aulya Pass: registro de entradas y salidas con reloj automático y firma táctil" class="zoomable active-shot" data-shot-target="pass" />
+            </div>
+            <div class="visual-thumbs">
+              <button type="button" class="v-thumb is-active" data-src="./assets/screen-pass_reg.jpg" data-alt="Aulya Pass: pantalla de registro táctil de entrada y salida">
+                <img src="./assets/screen-pass_reg.jpg" alt="" />
+                <span>Registro táctil</span>
+              </button>
+              <button type="button" class="v-thumb" data-src="./assets/screen-pass_hist.jpg" data-alt="Aulya Pass: historial filtrable con alertas de retraso, firmas, Excel y Google Drive">
+                <img src="./assets/screen-pass_hist.jpg" alt="" />
+                <span>Historial y Drive</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIFIED PRICING SECTION -->
+  <section id="precios" class="section section-light">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="sec-kicker">Tarifas claras por curso escolar</span>
+        <h2>Precios de lanzamiento sin letra pequeña</h2>
+        <p>Sin renovaciones automáticas ocultas. Posibilidad de pago con tarjeta o transferencia bancaria contra factura a nombre del centro educativo.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <span class="price-app-tag tag-emerald">Séneca Clic</span>
+          <h3>Docente Individual</h3>
+          <div class="price-num">
+            <strong>4,99 €</strong>
+            <span class="price-old">9,99 €</span>
+            <small>/ curso</small>
+          </div>
+          <p class="price-desc">Acceso ilimitado a todas las rutas verificadas para 1 docente con su cuenta @g.educaand.es.</p>
+          <ul class="price-list">
+            <li>+250 rutas actualizadas y verificadas</li>
+            <li>Buscador en lenguaje natural sin límites</li>
+            <li>Móvil, tablet y ordenador (modo offline)</li>
+          </ul>
+          <button type="button" class="btn btn-outline btn-full" data-select-plan="individual_anual">Solicitar licencia</button>
+        </article>
+
+        <article class="price-card">
+          <span class="price-app-tag tag-emerald">Séneca Clic</span>
+          <h3>Centro Completo</h3>
+          <div class="price-num">
+            <strong>29 €</strong>
+            <span class="price-old">49 €</span>
+            <small>/ curso</small>
+          </div>
+          <p class="price-desc">Licencia anual para todo el claustro, tutorías, orientación, secretaría y equipo directivo.</p>
+          <ul class="price-list">
+            <li>Todo el profesorado del centro incluido</li>
+            <li>Activación instantánea con código de centro</li>
+            <li>Factura oficial disponible para el colegio</li>
+          </ul>
+          <button type="button" class="btn btn-outline btn-full" data-select-plan="centro_anual">Solicitar para mi centro</button>
+        </article>
+
+        <article class="price-card">
+          <span class="price-app-tag tag-sky">Aulya Pass</span>
+          <h3>Centro Completo</h3>
+          <div class="price-num">
+            <strong>39 €</strong>
+            <span class="price-old">59 €</span>
+            <small>/ curso</small>
+          </div>
+          <p class="price-desc">Control digital de entradas y salidas para recepción, conserjería y secretaría del centro.</p>
+          <ul class="price-list">
+            <li>Tablets y PCs de recepción ilimitados</li>
+            <li>Firma táctil y alertas automáticas de retrasos</li>
+            <li>Exportación a Excel y copia en Google Drive</li>
+          </ul>
+          <button type="button" class="btn btn-outline btn-full" data-select-plan="pass_centro_anual">Solicitar Aulya Pass</button>
+        </article>
+
+        <article class="price-card is-featured">
+          <span class="featured-ribbon">Recomendado · Ahorra 9 €</span>
+          <span class="price-app-tag tag-navy">Pack Centro</span>
+          <h3>Aulya Pass + Séneca Clic</h3>
+          <div class="price-num">
+            <strong>59 €</strong>
+            <span class="price-old">89 €</span>
+            <small>/ curso</small>
+          </div>
+          <p class="price-desc">Las dos aplicaciones disponibles hoy activas para todo el claustro y la recepción durante el curso completo.</p>
+          <ul class="price-list">
+            <li>Séneca Clic ilimitado para todo el claustro</li>
+            <li>Aulya Pass completo en recepción y secretaría</li>
+            <li>Un único código y una única factura anual</li>
+          </ul>
+          <button type="button" class="btn btn-emerald btn-full" data-select-plan="pack_centro_anual">Solicitar Pack Centro</button>
+        </article>
+      </div>
+
+      <!-- Aulya Gestión Coming Soon Pricing Strip -->
+      <div class="upcoming-strip">
+        <div class="upcoming-left">
+          <img src="./assets/suite-aulya.png" alt="Aulya Gestión" width="48" height="48" class="app-icon-md" />
+          <div>
+            <span class="pill pill-amber">Próximamente · En desarrollo</span>
+            <h3>Aulya Gestión aún no está disponible para compra</h3>
+            <p>Estamos puliendo cada módulo junto a centros piloto para ofrecer un producto redondo. Apunta tu colegio a la lista de espera sin compromiso y te avisaremos en cuanto abramos licencias.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-navy" data-select-plan="lista_espera_gestion">Avisarme en el lanzamiento</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS + FAQ -->
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-head centered">
+        <span class="sec-kicker">Activación en minutos</span>
+        <h2>Cómo empezar en tu centro</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3>Prueba gratis al instante</h3>
+          <p>Entra en <strong>Séneca Clic</strong> con tu cuenta <code>@g.educaand.es</code> (5 búsquedas gratis) o abre el modo demo de <strong>Aulya Pass</strong>.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3>Solicita tu licencia o lista de espera</h3>
+          <p>Rellena el formulario aquí debajo indicando el plan elegido (individual, centro o pack) o apúntate a la lista de espera de <strong>Aulya Gestión</strong>.</p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3>Activa tu código en segundos</h3>
+          <p>Recibirás tu código oficial en tu correo para desbloquear el acceso completo para ti o para todo el claustro al instante.</p>
+        </div>
+      </div>
+
+      <div class="faq-wrap">
+        <details class="faq-item" open>
+          <summary>¿Pueden pagar los colegios públicos con factura y transferencia?</summary>
+          <p>Sí. Además del pago con tarjeta, emitimos factura oficial a nombre del centro educativo para abonar cómodamente por transferencia desde la cuenta de gastos de funcionamiento.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cuándo se podrá comprar Aulya Gestión?</summary>
+          <p>Aulya Gestión es nuestra aplicación más completa y actualmente está en fase de mejora continua con centros piloto. Aún no tiene fecha cerrada de venta al público; si te apuntas a la lista de espera te avisaremos prioritariamente.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Necesitamos instalar programas en los ordenadores del colegio?</summary>
+          <p>No. Todas las apps de Aulya funcionan directamente en el navegador y pueden instalarse como aplicación ligera (PWA) en iPhone, iPad, Android y PC sin permisos de administrador.</p>
+        </details>
+        <details class="faq-item">
+          <summary>¿Cumple con el RGPD y la privacidad del alumnado?</summary>
+          <p>Sí. En Aulya Pass los datos de entradas y salidas permanecen en el propio equipo o en el Google Drive institucional de tu centro. No usamos cookies publicitarias ni compartimos datos con terceros.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIFIED LICENSE REQUEST & WAITLIST FORM -->
+  <section id="contacto" class="section section-contact">
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <span class="sec-kicker is-light">Solicitud directa · Respuesta rápida</span>
+        <h2>Solicita tu licencia o apúntate a la lista de espera</h2>
+        <p>Cuéntanos qué necesitas y te enviaremos tu código de activación o la información para tu centro educativo directamente a tu correo.</p>
+
+        <div class="contact-highlights">
+          <div>
+            <strong>Soporte directo de docente a docente</strong>
+            <span>Atención cercana por correo en <a href="mailto:info@aulya.es">info@aulya.es</a></span>
+          </div>
+          <div>
+            <strong>Sin compromisos ni permanencias</strong>
+            <span>Licencias claras por curso escolar y pruebas gratuitas antes de decidir.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <form id="aulyaContactForm">
+          <div class="field">
+            <label for="fPlan">¿Qué deseas solicitar? *</label>
+            <select id="fPlan" class="input" required>
+              <option value="individual_anual">Séneca Clic · Docente Individual (4,99 €/curso)</option>
+              <option value="centro_anual">Séneca Clic · Centro Completo (29 €/curso)</option>
+              <option value="pass_centro_anual">Aulya Pass · Centro Completo (39 €/curso)</option>
+              <option value="pack_centro_anual" selected>Pack Centro · Aulya Pass + Séneca Clic (59 €/curso · Ahorra 9 €)</option>
+              <option value="lista_espera_gestion">Aulya Gestión · Lista de espera (En desarrollo — aún no a la venta)</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fName">Nombre y apellidos *</label>
+              <input id="fName" type="text" class="input" required placeholder="Ej. María López Ruiz" />
+            </div>
+            <div class="field">
+              <label for="fEmail">Correo (@g.educaand.es o centro) *</label>
+              <input id="fEmail" type="email" class="input" required placeholder="usuario@g.educaand.es" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fSchool">Centro educativo *</label>
+              <input id="fSchool" type="text" class="input" required placeholder="Ej. CEIP Andalucía" />
+            </div>
+            <div class="field">
+              <label for="fCity">Localidad / Provincia *</label>
+              <input id="fCity" type="text" class="input" required placeholder="Ej. Granada" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="fRole">Perfil / Cargo *</label>
+              <select id="fRole" class="input">
+                <option value="Equipo Directivo / Dirección">Equipo Directivo / Dirección</option>
+                <option value="Profesorado / Tutoría">Profesorado / Tutoría</option>
+                <option value="Secretaría / Jefatura">Secretaría / Jefatura</option>
+                <option value="Orientación / PT-AL">Orientación / PT-AL</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fPhone">Teléfono / WhatsApp (opcional)</label>
+              <input id="fPhone" type="tel" class="input" placeholder="Ej. 600 000 000" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fNotes">Comentarios (código de centro, factura, dudas...)</label>
+            <textarea id="fNotes" class="input textarea" rows="3" placeholder="Indica si necesitas factura a nombre del centro o cualquier consulta..."></textarea>
+          </div>
+
+          <button id="fSubmitBtn" type="submit" class="btn btn-emerald btn-full btn-lg">Enviar solicitud</button>
+          <p class="form-legal-note">Tus datos se usan únicamente para gestionar tu licencia o avisarte del lanzamiento de Aulya Gestión.</p>
+        </form>
+
+        <div id="fSuccessBox" class="form-success hidden" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-link">
+            <img src="./assets/aulya-logo.png" alt="" width="28" height="28" />
+            <span class="brand-text" style="color:#fff;">Aulya</span>
+          </div>
+          <p>Ecosistema independiente de herramientas digitales diseñadas para facilitar el trabajo diario de centros educativos y profesorado en Andalucía.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div>
+            <h4>Aplicaciones</h4>
+            <a href="https://seneca.aulya.es" target="_blank" rel="noopener">Séneca Clic (Disponible)</a>
+            <a href="https://pass.aulya.es" target="_blank" rel="noopener">Aulya Pass (Disponible)</a>
+            <a href="https://app.aulya.es" target="_blank" rel="noopener">Aulya Gestión (Centros piloto)</a>
+          </div>
+          <div>
+            <h4>Información</h4>
+            <a href="#precios">Precios de lanzamiento</a>
+            <a href="#contacto">Solicitar licencia</a>
+            <a href="https://seneca.aulya.es/privacidad.html" target="_blank" rel="noopener">Privacidad y RGPD</a>
+            <a href="mailto:info@aulya.es">info@aulya.es</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p><strong>Aviso de independencia:</strong> Ecosistema Aulya es una iniciativa independiente y no está vinculada ni avalada oficialmente por la Junta de Andalucía ni por la Consejería de Desarrollo Educativo y Formación Profesional.</p>
+        <p>© 2026 <strong>Rafael Sánchez Guzmán</strong>. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Image Lightbox -->
+  <div id="imgLightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Vista ampliada de captura">
+    <button id="closeLightbox" type="button" class="lightbox-close" aria-label="Cerrar imagen">×</button>
+    <figure class="lightbox-body">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCap"></figcaption>
+    </figure>
+  </div>
+
+  <script src="./app.js?v=1"></script>
+</body>
+</html>
