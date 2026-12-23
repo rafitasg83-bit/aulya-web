@@ -1123,6 +1123,28 @@ button, input, select, textarea { font-family: inherit; }
 
 .textarea { resize: vertical; min-height: 76px; }
 
+.form-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.form-notice {
+  padding: 11px 13px;
+  border-radius: 11px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  background: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+.form-notice.is-error {
+  background: #fff1f2;
+  color: #be123c;
+  border-color: #fecdd3;
+}
+
 .form-legal-note {
   margin: 0;
   font-size: 0.75rem;

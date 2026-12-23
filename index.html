@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=1" />
+  <link rel="stylesheet" href="./styles.css?v=2" />
 </head>
 <body>
   <!-- Sticky Navigation -->
@@ -630,7 +630,11 @@
             <textarea id="fNotes" class="input textarea" rows="3" placeholder="Indica si necesitas factura a nombre del centro o cualquier consulta..."></textarea>
           </div>
 
-          <button id="fSubmitBtn" type="submit" class="btn btn-emerald btn-full btn-lg">Enviar solicitud</button>
+          <div class="form-actions-stack">
+            <button id="fStripeBtn" type="button" class="btn btn-emerald btn-full btn-lg">Pagar ahora con tarjeta / Apple Pay</button>
+            <button id="fSubmitBtn" type="submit" class="btn btn-outline btn-full btn-lg">Solicitar con factura / transferencia</button>
+          </div>
+          <div id="fStripeNotice" class="form-notice hidden" role="status" aria-live="polite"></div>
           <p class="form-legal-note">Tus datos se usan únicamente para gestionar tu licencia o avisarte del lanzamiento de Aulya Gestión.</p>
         </form>
 
@@ -684,6 +688,6 @@
     </figure>
   </div>
 
-  <script src="./app.js?v=1"></script>
+  <script src="./app.js?v=2"></script>
 </body>
 </html>
