@@ -13,15 +13,15 @@
       img: './assets/screen-gestion-devices.jpg',
       alt: 'Vista previa de Aulya Gestión en ordenador y móvil',
       title: 'Aulya Gestión · Suite integral de centro',
-      sub: 'En desarrollo con centros piloto · Aún no disponible para compra',
+      sub: 'En fase de pruebas con centros piloto · Lista de espera abierta',
       href: '#aulya-gestion',
       cta: 'Ver detalles →'
     },
     seneca: {
       img: './assets/screen-seneca_home.jpg',
       alt: 'Vista previa de Séneca Clic: buscador en lenguaje natural de rutas de Séneca',
-      title: 'Séneca Clic · Disponible ahora (5 búsquedas gratis)',
-      sub: 'Desde 4,99 €/curso docente · 29 €/curso centro completo',
+      title: 'Séneca Clic · Prueba gratuita (5 búsquedas gratis)',
+      sub: 'En fase de pruebas · Solicita acceso o apúntate a la lista de espera',
       href: 'https://seneca.aulya.es',
       cta: 'Probar gratis →',
       external: true
@@ -29,8 +29,8 @@
     pass: {
       img: './assets/screen-pass_reg.jpg',
       alt: 'Vista previa de Aulya Pass: control digital de entradas y salidas',
-      title: 'Aulya Pass · Disponible ahora (Modo demo)',
-      sub: '39 €/curso centro completo · 59 €/curso en Pack con Séneca Clic',
+      title: 'Aulya Pass · Modo demo abierto',
+      sub: 'En fase de pruebas · Solicita prueba gratuita para tu centro',
       href: 'https://pass.aulya.es',
       cta: 'Abrir demo →',
       external: true
@@ -38,10 +38,10 @@
   };
 
   const PLAN_META = {
-    individual_anual: { label: 'Séneca Clic · Docente Individual (4,99 €/curso)', apps: ['seneca'] },
-    centro_anual: { label: 'Séneca Clic · Centro Completo (29 €/curso)', apps: ['seneca'] },
-    pass_centro_anual: { label: 'Aulya Pass · Centro Completo (39 €/curso)', apps: ['pass'] },
-    pack_centro_anual: { label: 'Pack Centro · Aulya Pass + Séneca Clic (59 €/curso)', apps: ['pass', 'seneca'] },
+    individual_anual: { label: 'Séneca Clic · Solicitud de prueba / Lista de espera (Docente)', apps: ['seneca'] },
+    centro_anual: { label: 'Séneca Clic · Solicitud de prueba para centro', apps: ['seneca'] },
+    pass_centro_anual: { label: 'Aulya Pass · Solicitud de prueba para centro', apps: ['pass'] },
+    pack_centro_anual: { label: 'Ecosistema Aulya · Lista de espera / Prueba completa (3 apps)', apps: ['gestion', 'pass', 'seneca'] },
     lista_espera_gestion: { label: 'Aulya Gestión · Lista de espera (En desarrollo)', apps: ['gestion'] }
   };
 
@@ -142,18 +142,9 @@
   lightbox?.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-  /* 5. Pricing / App Buttons -> Preselect Plan & Scroll to Contact Form */
-  const BACKEND_STRIPE_URL = 'https://app.aulya.es/api/stripe/create-checkout';
-  const STRIPE_PLAN_MAP = {
-    individual_anual: 'seneca_individual',
-    centro_anual: 'seneca_centro',
-    pass_centro_anual: 'pass_centro',
-    pack_centro_anual: 'pack_pass_seneca'
-  };
-
+  /* 5. Trial / Waitlist Buttons -> Preselect Option & Scroll to Contact Form */
   const planSelect = document.getElementById('fPlan');
   const contactSection = document.getElementById('contacto');
-  const stripeBtn = document.getElementById('fStripeBtn');
   const stripeNotice = document.getElementById('fStripeNotice');
   const form = document.getElementById('aulyaContactForm');
   const submitBtn = document.getElementById('fSubmitBtn');
@@ -161,14 +152,13 @@
 
   function syncPlanPaymentUI() {
     const code = planSelect ? planSelect.value : 'pack_centro_anual';
-    const isWaitlist = code === 'lista_espera_gestion';
-    if (stripeBtn) stripeBtn.classList.toggle('hidden', isWaitlist);
+    const isWaitlist = code === 'lista_espera_gestion' || code === 'pack_centro_anual';
     if (submitBtn) {
       submitBtn.textContent = isWaitlist
         ? 'Apuntarme a la lista de espera'
-        : 'Solicitar con factura / transferencia';
-      submitBtn.classList.toggle('btn-emerald', isWaitlist);
-      submitBtn.classList.toggle('btn-outline', !isWaitlist);
+        : 'Enviar solicitud de prueba gratuita';
+      submitBtn.classList.add('btn-emerald');
+      submitBtn.classList.remove('btn-outline');
     }
     if (stripeNotice) stripeNotice.classList.add('hidden');
   }
@@ -190,76 +180,7 @@
     });
   });
 
-  function showStripeNotice(msg, isError) {
-    if (!stripeNotice) return;
-    stripeNotice.textContent = msg;
-    stripeNotice.className = 'form-notice' + (isError ? ' is-error' : '');
-  }
-
-  stripeBtn?.addEventListener('click', async () => {
-    const planCode = planSelect ? planSelect.value : 'pack_centro_anual';
-    const stripeCode = STRIPE_PLAN_MAP[planCode];
-    if (!stripeCode) return;
-
-    const emailEl = document.getElementById('fEmail');
-    const schoolEl = document.getElementById('fSchool');
-    const nameEl = document.getElementById('fName');
-    const emailVal = (emailEl ? emailEl.value : '').trim();
-    if (!emailVal || !emailVal.includes('@')) {
-      showStripeNotice('Introduce primero tu correo (@g.educaand.es o centro) para recibir tu código al instante tras el pago.', true);
-      emailEl?.focus();
-      return;
-    }
-
-    stripeBtn.disabled = true;
-    showStripeNotice('Conectando con pasarela segura Stripe…', false);
-    try {
-      const res = await fetch(BACKEND_STRIPE_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          planCode: stripeCode,
-          email: emailVal.toLowerCase(),
-          schoolName: (schoolEl ? schoolEl.value : '').trim(),
-          name: (nameEl ? nameEl.value : '').trim(),
-          successUrl: 'https://aulya.es/?pago=ok#contacto',
-          cancelUrl: 'https://aulya.es/?pago=cancelado#contacto'
-        })
-      });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json && json.url) {
-        window.location.href = json.url;
-        return;
-      }
-      showStripeNotice('El pago automático con tarjeta se está activando. Pulsa «Solicitar con factura / transferencia» y te enviaremos tu código hoy mismo.', true);
-    } catch {
-      showStripeNotice('No se pudo conectar con Stripe ahora mismo. Usa el botón de solicitud debajo.', true);
-    } finally {
-      stripeBtn.disabled = false;
-    }
-  });
-
-  // Handle return from Stripe Checkout (?pago=ok)
-  try {
-    const qs = new URLSearchParams(window.location.search);
-    if (qs.get('pago') === 'ok' && form && successBox) {
-      form.classList.add('hidden');
-      successBox.innerHTML = `
-        <strong>✓ ¡Pago completado con éxito!</strong>
-        <p>Hemos enviado tu código de licencia oficial a tu correo electrónico. Ya puedes activarlo en segundos en tu aplicación:</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <a href="https://seneca.aulya.es" target="_blank" rel="noopener" class="btn btn-emerald btn-sm">Activar en Séneca Clic →</a>
-          <a href="https://pass.aulya.es" target="_blank" rel="noopener" class="btn btn-navy btn-sm">Activar en Aulya Pass →</a>
-        </div>
-      `;
-      successBox.classList.remove('hidden');
-      qs.delete('pago');
-      const cleanUrl = window.location.pathname + (qs.toString() ? '?' + qs.toString() : '') + window.location.hash;
-      window.history.replaceState({}, '', cleanUrl);
-    }
-  } catch {}
-
-  /* 6. Unified License & Waitlist Request Form -> POST app.aulya.es/api/suite/request-license */
+  /* 6. Unified Trial & Waitlist Request Form -> POST app.aulya.es/api/suite/request-license */
   function esc(str) {
     return String(str || '').replace(/[&<>"']/g, (c) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
