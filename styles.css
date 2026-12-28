@@ -27,6 +27,7 @@
   --shadow-md: 0 14px 36px rgba(6, 33, 71, 0.09);
   --shadow-lg: 0 24px 64px rgba(4, 22, 48, 0.22);
 
+  --font-brand: 'Bodoni Moda', 'Bodoni 72', 'Didot', Georgia, serif;
   --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
@@ -81,19 +82,48 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .brand-text {
-  font-family: var(--font-display);
-  font-size: 1.32rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-family: var(--font-brand);
+  font-optical-sizing: auto;
+  font-size: 1.62rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1;
   color: var(--navy-900);
 }
 
+.brand-lockup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.42em;
+  flex-wrap: wrap;
+}
+
+.brand-lockup-main {
+  font-family: var(--font-brand);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.brand-lockup-sub {
+  font-family: var(--font-sans);
+  font-size: 0.48em;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+  color: var(--emerald-600);
+}
+
+.brand-lockup-sub.is-pass {
+  color: var(--sky-600);
+}
+
 .brand-sub {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 3px 8px;
+  letter-spacing: 0.12em;
+  padding: 3px 9px;
   border-radius: 999px;
   background: rgba(0, 184, 148, 0.12);
   color: #007a62;
@@ -277,10 +307,12 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+  font-family: var(--font-brand);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.1vw, 3.45rem);
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   margin: 16px 0 18px;
 }
 
@@ -433,10 +465,12 @@ button, input, select, textarea { font-family: inherit; }
 .sec-kicker.is-light { color: #5cf5c8; }
 
 .section-head h2, .showcase-id h2, .app-mini-head h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-family: var(--font-brand);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.018em;
   margin: 0;
   color: var(--navy-900);
 }
@@ -1033,9 +1067,12 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .contact-copy h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  line-height: 1.14;
+  font-family: var(--font-brand);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.018em;
   margin: 6px 0 14px;
 }
 
