@@ -307,12 +307,11 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .hero h1 {
-  font-family: var(--font-brand);
-  font-optical-sizing: auto;
-  font-weight: 700;
-  font-size: clamp(2.25rem, 4.1vw, 3.45rem);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.15rem, 3.8vw, 3.2rem);
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   margin: 16px 0 18px;
 }
 
@@ -465,12 +464,10 @@ button, input, select, textarea { font-family: inherit; }
 .sec-kicker.is-light { color: #5cf5c8; }
 
 .section-head h2, .showcase-id h2, .app-mini-head h2 {
-  font-family: var(--font-brand);
-  font-optical-sizing: auto;
-  font-weight: 700;
-  font-size: clamp(1.8rem, 3vw, 2.5rem);
-  line-height: 1.14;
-  letter-spacing: -0.018em;
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   margin: 0;
   color: var(--navy-900);
 }
@@ -1067,12 +1064,9 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .contact-copy h2 {
-  font-family: var(--font-brand);
-  font-optical-sizing: auto;
-  font-weight: 700;
-  font-size: clamp(1.9rem, 3.2vw, 2.55rem);
-  line-height: 1.12;
-  letter-spacing: -0.018em;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.14;
   margin: 6px 0 14px;
 }
 
