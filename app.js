@@ -269,4 +269,36 @@
       }
     });
   }
+
+  // ---- RGPD Analytics Cookie Consent (Google Consent Mode v2) ----
+  const CONSENT_KEY = 'aulya_analytics_consent';
+  const cookieBanner = document.getElementById('cookieBanner');
+  const btnCookieAccept = document.getElementById('btnCookieAccept');
+  const btnCookieReject = document.getElementById('btnCookieReject');
+  const btnOpenCookies = document.getElementById('btnOpenCookies');
+
+  function applyAnalyticsConsent(state) {
+    try {
+      localStorage.setItem(CONSENT_KEY, state);
+    } catch (e) {}
+    if (typeof window.gtag === 'function') {
+      window.gtag('consent', 'update', {
+        analytics_storage: state === 'granted' ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    }
+    cookieBanner?.classList.add('hidden');
+  }
+
+  let savedConsent = null;
+  try { savedConsent = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+  if (!savedConsent && cookieBanner) {
+    cookieBanner.classList.remove('hidden');
+  }
+
+  btnCookieAccept?.addEventListener('click', () => applyAnalyticsConsent('granted'));
+  btnCookieReject?.addEventListener('click', () => applyAnalyticsConsent('denied'));
+  btnOpenCookies?.addEventListener('click', () => cookieBanner?.classList.remove('hidden'));
 })();
