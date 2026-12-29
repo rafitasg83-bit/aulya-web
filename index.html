@@ -7,7 +7,10 @@
     function gtag(){dataLayer.push(arguments);}
     (function () {
       var saved = null;
-      try { saved = localStorage.getItem('aulya_analytics_consent'); } catch (e) {}
+      try {
+        var m = document.cookie.match(/(?:^|;\s*)aulya_analytics_consent=([^;]+)/);
+        saved = (m && decodeURIComponent(m[1])) || localStorage.getItem('aulya_analytics_consent');
+      } catch (e) {}
       gtag('consent', 'default', {
         analytics_storage: saved === 'granted' ? 'granted' : 'denied',
         ad_storage: 'denied',
@@ -721,6 +724,6 @@
     </div>
   </aside>
 
-  <script src="./app.js?v=4"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>

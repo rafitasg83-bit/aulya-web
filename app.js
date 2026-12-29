@@ -277,9 +277,23 @@
   const btnCookieReject = document.getElementById('btnCookieReject');
   const btnOpenCookies = document.getElementById('btnOpenCookies');
 
+  function readSharedConsent() {
+    try {
+      const m = document.cookie.match(/(?:^|;\s*)aulya_analytics_consent=([^;]+)/);
+      if (m) return decodeURIComponent(m[1]);
+      return localStorage.getItem(CONSENT_KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
   function applyAnalyticsConsent(state) {
     try {
       localStorage.setItem(CONSENT_KEY, state);
+      const isAulya = location.hostname === 'aulya.es' || location.hostname.endsWith('.aulya.es');
+      const domainAttr = isAulya ? '; Domain=.aulya.es' : '';
+      const secAttr = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${CONSENT_KEY}=${encodeURIComponent(state)}; Path=/; Max-Age=31536000; SameSite=Lax${domainAttr}${secAttr}`;
     } catch (e) {}
     if (typeof window.gtag === 'function') {
       window.gtag('consent', 'update', {
@@ -292,8 +306,7 @@
     cookieBanner?.classList.add('hidden');
   }
 
-  let savedConsent = null;
-  try { savedConsent = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+  const savedConsent = readSharedConsent();
   if (!savedConsent && cookieBanner) {
     cookieBanner.classList.remove('hidden');
   }
